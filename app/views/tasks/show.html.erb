@@ -1,0 +1,18 @@
+<% content_for :title, @task.title %>
+
+<h1><%= @task.title %></h1>
+
+<% if @task.description.present? %>
+  <div>
+    <%= simple_format @task.description %>
+  </div>
+<% end %>
+
+<p>状態: <%= @task.done? ? "完了" : "未完了" %></p>
+
+<p>
+  <%= link_to "編集", edit_task_path(@task) %>
+  <%= button_to "削除", @task, method: :delete, data: { turbo_confirm: "本当に削除しますか？" } %>
+</p>
+
+<p><%= link_to "一覧に戻る", tasks_path %></p>
